@@ -2,8 +2,14 @@
 
 use Illuminate\Support\Facades\DB;
 
-it('responds on the health check', function () {
+it('responds on the framework health check', function () {
     $this->get('/up')->assertOk();
+});
+
+it('responds on the API health check', function () {
+    $this->getJson('/api/v1/health')
+        ->assertOk()
+        ->assertExactJson(['status' => 'ok']);
 });
 
 it('runs feature tests on MySQL, not SQLite', function () {

@@ -1,0 +1,17 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd \"$CLAUDE_PROJECT_DIR\" && php vendor/bin/pint --dirty -q 2>/dev/null || true",
+            "timeout": 60,
+            "statusMessage": "Pint"
+          }
+        ]
+      }
+    ]
+  }
+}

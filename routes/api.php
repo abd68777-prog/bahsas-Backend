@@ -1,5 +1,6 @@
 <?php
 
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -8,5 +9,10 @@ use Illuminate\Support\Facades\Route;
 | and a Policy (CLAUDE.md §3). Any change in shape is reported to them first.
 */
 Route::prefix('v1')->group(function () {
-    //
+    // Public liveness check: the app is up and the database answers.
+    Route::get('health', function () {
+        DB::select('SELECT 1');
+
+        return response()->json(['status' => 'ok']);
+    })->name('health');
 });
