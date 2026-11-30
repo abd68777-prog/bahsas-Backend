@@ -2,26 +2,27 @@
 
 namespace App\Support;
 
+use Brick\Math\BigDecimal;
+use Brick\Math\RoundingMode;
 use InvalidArgumentException;
 
 /**
  * Quantities are stored and sent as whole pieces (BR-01). For display, every
- * quantity also goes out as `packages`: whole packages and loose pieces,
- * written "50.11" = 50 packages + 11 pieces (UNT-06).
+ * quantity also goes out as `packages`: the pieces divided by the pieces per
+ * package, as a decimal with two places (UNT-06):
+ * 1,804 pieces at 36 per package = "50.11".
  */
 final class Quantity
 {
     /**
-     * Splits pieces into whole packages and loose pieces. Negative stock (shops only)
-     * keeps its sign on both parts.
+     * Splits pieces into whole packages and loose pieces, the two input fields
+     * of UNT-05. Negative stock (shops only) keeps its sign on both parts.
      *
      * @return array{packages: int, loose: int}
      */
     public static function split(int $pieces, int $piecesPerPackage): array
     {
-        if ($piecesPerPackage < 1) {
-            throw new InvalidArgumentException('piecesPerPackage must be at least 1.');
-        }
+        self::guard($piecesPerPackage);
 
         return [
             'packages' => intdiv($pieces, $piecesPerPackage),
@@ -30,13 +31,16 @@ final class Quantity
     }
 
     /**
-     * Display form: 611 pieces at 12 per package → "50.11"; -611 → "-50.11".
+     * Display form (UNT-06): pieces ÷ pieces per package, two decimals, half up.
+     * 1,804 at 36 → "50.11"; 600 at 12 → "50.00"; -1,804 at 36 → "-50.11".
      */
     public static function packages(int $pieces, int $piecesPerPackage): string
     {
-        $split = self::split(abs($pieces), $piecesPerPackage);
+        self::guard($piecesPerPackage);
 
-        return ($pieces < 0 ? '-' : '').$split['packages'].'.'.$split['loose'];
+        return BigDecimal::of($pieces)
+            ->dividedBy($piecesPerPackage, 2, RoundingMode::HalfUp)
+            ->toString();
     }
 
     /**
@@ -50,5 +54,12 @@ final class Quantity
             'qty_pieces' => $pieces,
             'packages' => self::packages($pieces, $piecesPerPackage),
         ];
+    }
+
+    private static function guard(int $piecesPerPackage): void
+    {
+        if ($piecesPerPackage < 1) {
+            throw new InvalidArgumentException('piecesPerPackage must be at least 1.');
+        }
     }
 }
