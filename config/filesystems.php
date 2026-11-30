@@ -1,5 +1,8 @@
 <?php
 
+// env() may return a bool (e.g. APP_URL=true); fall back to the default for anything non-string.
+$appUrl = is_string($url = env('APP_URL')) && $url !== '' ? $url : 'http://localhost';
+
 return [
 
     /*
@@ -41,7 +44,7 @@ return [
         'public' => [
             'driver' => 'local',
             'root' => storage_path('app/public'),
-            'url' => rtrim(env('APP_URL', 'http://localhost'), '/').'/storage',
+            'url' => rtrim($appUrl, '/').'/storage',
             'visibility' => 'public',
             'throw' => false,
             'report' => false,

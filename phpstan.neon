@@ -1,0 +1,15 @@
+includes:
+    - vendor/larastan/larastan/extension.neon
+
+parameters:
+    paths:
+        - app/
+        - config/
+        - database/
+        - routes/
+        - bootstrap/app.php
+
+    # CLAUDE.md asks for 6 or higher; raise, never lower.
+    level: 8
+
+    tmpDir: storage/framework/cache/phpstan

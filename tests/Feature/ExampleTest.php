@@ -1,13 +1,19 @@
 <?php
 
-namespace Tests\Feature;
+use Illuminate\Support\Facades\DB;
 
-use Tests\TestCase;
+it('responds on the health check', function () {
+    $this->get('/up')->assertOk();
+});
 
-class ExampleTest extends TestCase
-{
-    public function test_health_check_responds(): void
-    {
-        $this->get('/up')->assertOk();
-    }
-}
+it('runs feature tests on MySQL, not SQLite', function () {
+    expect(DB::connection()->getDriverName())->toBe('mysql')
+        ->and(DB::connection()->getDatabaseName())->toBe('bahsas_testing');
+});
+
+it('migrates the full schema', function () {
+    $tables = collect(DB::select('SELECT TABLE_NAME AS name FROM information_schema.TABLES WHERE TABLE_SCHEMA = DATABASE()'))
+        ->pluck('name');
+
+    expect($tables)->toContain('users', 'stock_balances', 'stock_movements', 'invoices', 'invoice_sequences', 'audit_logs');
+});
