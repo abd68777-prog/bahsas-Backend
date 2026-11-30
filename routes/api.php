@@ -9,7 +9,17 @@ use Illuminate\Support\Facades\Route;
 | and a Policy (CLAUDE.md §3). Any change in shape is reported to them first.
 */
 Route::prefix('v1')->group(function () {
-    // Public liveness check: the app is up and the database answers.
+    /**
+     * فحص الخادم
+     *
+     * يتأكد أن الخادم يعمل وأن قاعدة البيانات تستجيب. لا يحتاج توكن.
+     *
+     * @group النظام
+     *
+     * @unauthenticated
+     *
+     * @response 200 {"status": "ok"}
+     */
     Route::get('health', function () {
         DB::select('SELECT 1');
 

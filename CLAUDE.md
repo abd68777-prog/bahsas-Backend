@@ -51,7 +51,8 @@ app/
     Resources/      مخرجات منفصلة حسب الجمهور (انظر §4)
   Policies/         كل قرار صلاحية هنا
   Services/         كل منطق العمل
-  Exceptions/       BusinessRuleException وأكواده
+  Exceptions/       ErrorCode وBusinessRuleException وApiExceptionRenderer (شكل الخطأ الموحد)
+  Support/          Money (تنسيق المال بـ brick/math) وQuantity (القطع ← packages)
   Jobs/  Notifications/
 database/migrations/    مشتقة من bahsas-schema-v1.0.sql
 tests/Feature/  tests/Unit/
@@ -127,6 +128,9 @@ tests/Feature/  tests/Unit/
   - `409` تعارض أو تأكيد مطلوب
   - `422` تحقق أو قاعدة عمل
 - **احتفظ بقائمة الأكواد في `app/Exceptions/ErrorCode.php`** وشاركها مع فريق الواجهات.
+  - لا يُعاد تسمية كود منشور؛ يُضاف الجديد فقط.
+  - توثيق الـ API بـ Scribe: `composer docs` يولّد `public/docs` (HTML وOpenAPI وPostman)، وجدول الأكواد فيه يُبنى من الـ enum تلقائيًا.
+  - وثّق كل endpoint بـ docblock (`@group` و`@response`)، والعامة منها بـ `@unauthenticated`.
 
 ### المخرجات حسب الجمهور
 | الجمهور | ما يحصل عليه |

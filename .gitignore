@@ -32,3 +32,6 @@ Thumbs.db
 *firebase-adminsdk*.json
 /storage/app/backups/
 /storage/app/Bahsas/
+
+# Generated API docs (composer docs); delivered to the frontend team, not committed
+/public/docs/

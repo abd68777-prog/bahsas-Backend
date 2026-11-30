@@ -1,5 +1,7 @@
 <?php
 
+use App\Exceptions\ApiExceptionRenderer;
+use App\Exceptions\BusinessRuleException;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -15,7 +17,19 @@ return Application::configure(basePath: dirname(__DIR__))
         //
     })
     ->withExceptions(function (Exceptions $exceptions): void {
+        // A broken business rule is an expected answer to the user, not an error to log.
+        $exceptions->dontReport(BusinessRuleException::class);
+
         $exceptions->shouldRenderJsonWhen(
             fn (Request $request) => $request->is('api/*') || $request->expectsJson(),
         );
+
+        // Unified { message, code, errors } for everything under /api (CLAUDE.md §4).
+        $exceptions->render(function (Throwable $e, Request $request) {
+            if (! $request->is('api/*')) {
+                return null;
+            }
+
+            return app(ApiExceptionRenderer::class)->render($e);
+        });
     })->create();
