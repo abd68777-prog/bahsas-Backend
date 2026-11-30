@@ -6,7 +6,7 @@
 
 ## المراجع
 عند أي تعارض، المرجع بهذا الترتيب:
-1. `DeepCode-Bahsas-Requirements-v1.4.pdf` — وثيقة المتطلبات، النسخة النهائية المعتمدة
+1. `docs/DeepCode-Bahsas-Requirements-v1.4.pdf` — وثيقة المتطلبات، النسخة النهائية المعتمدة (نصّها يُستخرج بـ `pdftotext -enc UTF-8`)
 2. `docs/bahsas-schema-v1.0.sql` — مخطط قاعدة البيانات (44 جدولًا)، مرجع قابل للتعديل (انظر §9)، وشرحه في `DeepCode-Bahsas-Database-Schema-v1.0.pdf`
 3. `Bahsas-UserFlow-0X-*.pdf` — تدفق كل دور، ومنه رسائل الرفض المطلوبة
 4. `Bahsas-Privacy-Policy-v1.1.pdf`
