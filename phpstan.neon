@@ -12,4 +12,8 @@ parameters:
     # CLAUDE.md asks for 6 or higher; raise, never lower.
     level: 8
 
+    # Read the casts() method so cast attributes have their real types
+    # (enums, decimal strings, Carbon) instead of the raw column types.
+    parseModelCastsMethod: true
+
     tmpDir: storage/framework/cache/phpstan

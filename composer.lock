@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "c166e73d6be6d7b57a4d13a748f17d53",
+    "content-hash": "b18214d812bb320a7e7a43230d16f6b0",
     "packages": [
         {
             "name": "beste/clock",

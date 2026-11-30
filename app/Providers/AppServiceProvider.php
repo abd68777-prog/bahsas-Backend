@@ -5,6 +5,8 @@ namespace App\Providers;
 use App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\Relation;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -22,6 +24,14 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        // The `api` guard (config/auth.php): the user that VerifyClerkToken resolved
+        // from the Clerk token, or none. No sessions [USR-09].
+        Auth::viaRequest('clerk', function (Request $request): ?Models\User {
+            $user = $request->attributes->get('clerk_user');
+
+            return $user instanceof Models\User ? $user : null;
+        });
+
         // Outside production: fail on lazy loading, unknown attributes and
         // attributes silently dropped by $fillable, so mistakes surface in tests.
         Model::shouldBeStrict(! $this->app->isProduction());

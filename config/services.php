@@ -35,4 +35,19 @@ return [
         ],
     ],
 
+    /*
+    | Clerk (CLAUDE.md section 3). Only the issuer is needed to verify tokens;
+    | the JWKS URL is derived from it when empty. The secret key is for the
+    | Backend API (ClerkService). Check the setup with `php artisan clerk:check`.
+    */
+    'clerk' => [
+        'secret_key' => env('CLERK_SECRET_KEY'),
+        'issuer' => env('CLERK_ISSUER'),
+        'jwks_url' => env('CLERK_JWKS_URL'),
+        'authorized_parties' => array_values(array_filter(array_map(
+            'trim',
+            explode(',', (string) env('CLERK_AUTHORIZED_PARTIES', '')),
+        ))),
+    ],
+
 ];

@@ -22,6 +22,13 @@ enum ErrorCode: string
     case TooManyRequests = 'TOO_MANY_REQUESTS';
     case ServerError = 'SERVER_ERROR';
 
+    // Accounts (CLAUDE.md section 3).
+    /** Valid Clerk token, but no users row yet: the app should call POST /v1/me/register [USR-03]. */
+    case AccountNotRegistered = 'ACCOUNT_NOT_REGISTERED';
+
+    /** The account is suspended or deleted [USR-02, USR-07]. */
+    case AccountSuspended = 'ACCOUNT_SUSPENDED';
+
     // Business rules named in CLAUDE.md.
     /** Warehouse stock never goes below zero [BR-04, INV-10, TRF-07]. */
     case WarehouseStockInsufficient = 'WAREHOUSE_STOCK_INSUFFICIENT';
@@ -41,6 +48,8 @@ enum ErrorCode: string
             self::ValidationFailed => 'البيانات المدخلة غير صحيحة.',
             self::TooManyRequests => 'طلبات كثيرة خلال وقت قصير. حاول بعد قليل.',
             self::ServerError => 'حدث خطأ غير متوقع. حاول مرة أخرى.',
+            self::AccountNotRegistered => 'أكمل تسجيل حسابك أولًا.',
+            self::AccountSuspended => 'تم إيقاف حسابك. تواصل مع الإدارة.',
             self::WarehouseStockInsufficient => 'رصيد المستودع لا يكفي لهذه العملية.',
             self::NegativeStockConfirmationRequired => 'رصيد المحل لا يكفي لبعض الأصناف. أكّد البيع بلا رصيد للمتابعة.',
         };
@@ -51,7 +60,7 @@ enum ErrorCode: string
         return match ($this) {
             self::BadRequest => 400,
             self::Unauthenticated => 401,
-            self::Forbidden => 403,
+            self::Forbidden, self::AccountNotRegistered, self::AccountSuspended => 403,
             self::NotFound => 404,
             self::MethodNotAllowed => 405,
             self::Conflict, self::NegativeStockConfirmationRequired => 409,

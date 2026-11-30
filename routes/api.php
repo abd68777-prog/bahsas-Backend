@@ -25,4 +25,10 @@ Route::prefix('v1')->group(function () {
 
         return response()->json(['status' => 'ok']);
     })->name('health');
+
+    // Signed-in, registered and active accounts only (CLAUDE.md §3).
+    // Each route also gets a Policy. POST /me/register uses `clerk` alone.
+    Route::middleware(['clerk', 'active'])->group(function () {
+        //
+    });
 });
